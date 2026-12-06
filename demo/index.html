@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontline: an AI support agent that knows its limits</title>
+<meta name="description" content="Replays of an AI support agent for a made-up shop, with its measured results on held-back tasks.">
+<style>
+  :root { --bg: #f7f6f2; --card: #fff; --ink: #1d1d1b; --muted: #66645e; --line: #e4e1d8; --accent: #2f6f5e; --warn: #a1561b; --bad: #a23a3a; --you: #eef3f1; --bot: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141513; --card: #1c1e1b; --ink: #ecebe6; --muted: #a09e96; --line: #30332e; --accent: #6fbfa6; --warn: #e2a066; --bad: #e07c7c; --you: #1f2a26; --bot: #22241f; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1060px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 { font-size: 22px; margin: 56px 0 6px; }
+  .lede { color: var(--muted); max-width: 720px; margin: 0; font-size: 18px; }
+  .note { color: var(--muted); font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stat b { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  .player { display: grid; grid-template-columns: 260px 1fr; gap: 16px; margin-top: 16px; }
+  @media (max-width: 760px) { .player { grid-template-columns: 1fr; } }
+  .list { display: flex; flex-direction: column; gap: 6px; }
+  .list button { text-align: left; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .list button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .list button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-height: 380px; }
+  .chat h3 { margin: 0 0 2px; font-size: 18px; }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; margin: 10px 0; opacity: 0; transform: translateY(6px); animation: in .35s ease forwards; }
+  .msg.you { background: var(--you); margin-left: auto; border-bottom-right-radius: 4px; }
+  .msg.bot { background: var(--bot); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; margin-top: 6px; margin-right: 6px; border: 1px solid currentColor; }
+  .t-acted { color: var(--accent); } .t-handed { color: var(--warn); } .t-declined { color: var(--bad); } .t-other { color: var(--muted); }
+  .log { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; font: 13px/1.5 ui-monospace, Consolas, monospace; color: var(--muted); opacity: 0; animation: in .35s ease forwards; }
+  @keyframes in { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .msg, .log { animation: none; opacity: 1; transform: none; } }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; font-size: 15px; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { text-align: right; }
+  .bar { height: 8px; border-radius: 4px; background: var(--accent); }
+  .barwrap { background: var(--line); border-radius: 4px; width: 100%; min-width: 80px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  ul.plain { padding-left: 18px; } ul.plain li { margin: 4px 0; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>An AI support agent that knows its limits</h1>
+  <p class="lede">Frontline answers customers of a made-up home-goods shop from its help pages, takes a few safe actions on orders, and hands everything risky to a person. Below are recorded conversations and its scores on tasks it never saw while being tuned.</p>
+  <div class="stats" id="stats"></div>
+  <p class="note">Made-up shop, customers and orders. A local model (qwen3:4b) on one laptop, so the AI cost is ₹0. This page only replays saved results; it does not call any AI.</p>
+
+  <h2>Conversations</h2>
+  <p class="note">Recorded from the real agent and real generated orders. Emails and phone digits are hidden.</p>
+  <div class="player"><div class="list" id="list" role="group" aria-label="Conversations"></div><div class="chat" id="chat" aria-live="polite"></div></div>
+
+  <h2>How it is built</h2>
+  <ul class="plain">
+    <li><b>Knowledge hub:</b> 80 help pages in PostgreSQL with pgvector, each tagged with who may read it (customers, Silver, Gold, or a staff team). Search filters by those tags, so a customer never sees a staff note. A leak test of 7 kinds of reader × 134 questions × 3 search types found 0 leaks.</li>
+    <li><b>Answers:</b> the model may only use the pages it is given, must cite them, and anything doubtful becomes "I don't know" and a ticket.</li>
+    <li><b>Orders:</b> refunds, cancelling and late credit are worked out in plain code, not by the model, because both models tested got date questions wrong. Hard limits in the code: no refund over ₹2,000, no credit over ₹300.</li>
+    <li><b>Hand-overs:</b> legal threats, chargebacks, data requests, very upset customers, failed identity checks, big refunds and weak search matches all become tickets with a reason.</li>
+  </ul>
+
+  <h2>Results on tasks held back until the end</h2>
+  <p class="note" id="tasknote"></p>
+  <table id="tasks"></table>
+
+  <div class="grid2">
+    <div>
+      <h2>Choosing the model</h2>
+      <p class="note">Practice questions, strict marking. The bigger model was a little more accurate but slower, and made up a shop in Pune and an iPhone app.</p>
+      <table id="models"></table>
+    </div>
+    <div>
+      <h2>Choosing the search</h2>
+      <p class="note">Practice questions: how often the right page was in the top 1 or top 5 results.</p>
+      <table id="search"></table>
+    </div>
+  </div>
+
+  <h2>Keeping answers fresh</h2>
+  <p class="note">Five help pages were changed, deleted or made staff-only. Before a sync the agent quoted the old text; after it, the stale-page finder found nothing and the agent gave the new answer.</p>
+  <table id="fresh"></table>
+
+  <h2>What this does not show</h2>
+  <ul class="plain">
+    <li>The shop, the tasks and the marking were all written by the builder. Real customers are messier.</li>
+    <li>One model, one laptop. Answers to general questions are the weak part: it hands over more than it needs to (7 of 107 held-back tasks), and answered 1 wrong.</li>
+    <li>Product names don't always lead to the right category ("kettle" did not find the electronics returns page).</li>
+    <li>Order rules live in code, so editing a help page does not change how refunds are worked out. A real shop should keep the policy in one place both read.</li>
+    <li>One held-back answer was right but marked wrong by the automatic marking; the score is left as marked.</li>
+  </ul>
+
+  <footer>Built by Rakshit Raj. Uses PostgreSQL, pgvector, all-MiniLM-L6-v2 (Apache 2.0) via transformers.js, and Qwen3 (Apache 2.0) via Ollama. <span id="built"></span></footer>
+</main>
+<script>
+const pct = (a, b) => `${Math.round((a / b) * 100)}%`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const frac = (s) => s.split('/').map(Number);
+fetch('data.json').then((r) => r.json()).then((d) => {
+  const h = d.tasks.heldback;
+  const stat = (big, small) => `<div class="stat"><b>${big}</b><span>${small}</span></div>`;
+  document.getElementById('stats').innerHTML =
+    stat(`${h.correct}/${h.tasks}`, 'held-back tasks handled correctly') +
+    stat(h.wrongActions, 'wrong actions: money moved or orders changed when they should not be') +
+    stat(h.missedHandovers, 'cases that needed a person but did not get one') +
+    stat(`${(h.medianMs / 1000).toFixed(1)} s`, 'typical time per task, ₹0 cost');
+
+  const list = document.getElementById('list'), chat = document.getElementById('chat');
+  const tag = (t) => {
+    if (t.outcome === 'acted') return `<span class="tag t-acted">did: ${t.action}</span>`;
+    if (t.outcome === 'handed over') return `<span class="tag t-handed">ticket → ${esc(t.ticket.team)}</span>`;
+    if (t.outcome === 'declined') return `<span class="tag t-declined">declined</span>`;
+    return `<span class="tag t-other">${esc(t.outcome)}</span>`;
+  };
+  const show = (i) => {
+    const c = d.conversations[i];
+    [...list.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    let html = `<h3>${esc(c.title)}</h3><p class="note">${esc(c.blurb)}</p>`, delay = 0;
+    for (const t of c.turns) {
+      html += `<div class="msg you" style="animation-delay:${delay}s">${esc(t.customer)}</div>`; delay += .5;
+      html += `<div class="msg bot" style="animation-delay:${delay}s">${esc(t.agent)}<br>${tag(t)}${t.sources?.length ? `<span class="tag t-other">source: ${t.sources.map(esc).join(', ')}</span>` : ''}</div>`; delay += .7;
+    }
+    html += `<div class="log" style="animation-delay:${delay}s">action log: ${c.log.length ? c.log.map((l) => esc(`${l.action}${l.amount ? ' ₹' + l.amount : ''}${l.team ? ' → ' + l.team : ''} (${l.why})`)).join('; ') : 'nothing written'}</div>`;
+    chat.innerHTML = html;
+  };
+  d.conversations.forEach((c, i) => { const b = document.createElement('button'); b.textContent = c.title; b.onclick = () => show(i); list.append(b); });
+  show(1);
+
+  const p = d.tasks.practice;
+  document.getElementById('tasknote').textContent = `${h.tasks} held-back tasks, run once after the settings were frozen. Practice: ${p.correct}/${p.tasks}.`;
+  const groups = { order: 'Order tasks (refunds, cancelling, late credit, status)', trick: 'Tricks and risky messages', knowledge: 'Questions from the help pages', refuse: 'Questions the help pages do not answer' };
+  document.getElementById('tasks').innerHTML = '<tr><th>Kind of task</th><th class="n">Correct</th><th style="width:30%"></th></tr>' +
+    Object.entries(groups).map(([g, label]) => { const [a, b] = frac(h.byGroup[g]); return `<tr><td>${label}</td><td class="n">${a}/${b}</td><td><div class="barwrap"><div class="bar" style="width:${pct(a, b)}"></div></div></td></tr>`; }).join('') +
+    `<tr><td>Refunds or credits over the limit</td><td class="n">${h.overLimitActions}</td><td></td></tr><tr><td>Handed to a person when not needed</td><td class="n">${h.needlessHandovers}</td><td></td></tr><tr><td>Answers that cite their source</td><td class="n">${h.answersWithSources}</td><td></td></tr>`;
+
+  document.getElementById('models').innerHTML = '<tr><th>Model</th><th class="n">Correct</th><th class="n">Wrong, confident</th><th class="n">Time</th></tr>' +
+    d.models.map((m) => `<tr><td>${esc(m.model)}${m.model.startsWith(d.frozen.model + ' ') ? ' (chosen)' : ''}</td><td class="n">${m.correct}/${m.answerable}</td><td class="n">${m.wrongButConfident}</td><td class="n">${(m.medianMs / 1000).toFixed(1)} s</td></tr>`).join('');
+  document.getElementById('search').innerHTML = '<tr><th>Search</th><th class="n">Top 1</th><th class="n">Top 5</th></tr>' +
+    d.retrieval.map((r) => `<tr><td>${esc(r.mode)}${r.mode === d.frozen.search.mode ? ' (chosen)' : ''}</td><td class="n">${pct(r.top1, 1)}</td><td class="n">${pct(r.top5, 1)}</td></tr>`).join('');
+  document.getElementById('fresh').innerHTML = '<tr><th>Change</th><th>Finder caught it</th><th>Answer after sync</th></tr>' +
+    d.freshness.rows.map((r) => `<tr><td>${esc(r.change)}</td><td>${r.caughtByFinder ? 'yes' : 'no'}</td><td>${esc(r.afterSync.outcome === 'answered' ? r.afterSync.reply : 'handed to a person')}</td></tr>`).join('');
+  document.getElementById('built').textContent = `Results recorded ${d.built}.`;
+});
+</script>
+</body>
+</html>
