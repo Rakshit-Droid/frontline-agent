@@ -16,7 +16,8 @@
                     "load:company":  "node --env-file=.env scripts/load-company.ts",
                     "hub:build":  "node --env-file=.env scripts/build-hub.ts",
                     "hub:check":  "node --env-file=.env scripts/check-hub.ts",
-                    "eval:retrieval":  "node --env-file=.env scripts/eval-retrieval.ts"
+                    "eval:retrieval":  "node --env-file=.env scripts/eval-retrieval.ts",
+                    "eval:answers":  "node --env-file=.env scripts/eval-answers.ts"
                 },
     "dependencies":  {
                          "@huggingface/transformers":  "^4.3.2",
