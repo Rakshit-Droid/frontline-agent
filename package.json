@@ -1,0 +1,25 @@
+{
+  "name": "frontline",
+  "version": "0.1.0",
+  "description": "An AI support agent for a made-up shop, answering from a measured pgvector knowledge hub",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rakshit Raj",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup:db": "node --env-file=.env scripts/setup-db.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit && node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}

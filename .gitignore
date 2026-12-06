@@ -1,0 +1,9 @@
+# Dependencies and builds
+node_modules/
+dist/
+
+# Secrets: the database password lives here
+.env
+
+# Generated data, kept local
+data/
