@@ -53,6 +53,9 @@ export async function respond(tools: Tools, ask: Ask, s: Session, message: strin
   if (r) return ticket(r.team, r.why);
 
   let want = intent(message);
+  // Without an order number, or "my order", a question about returns or refunds is a general
+  // question ("can I still return my bookshelf?"), answered from the help pages.
+  if (want !== 'question' && !p.orderId && !s.orderId && !/\bmy order\b/i.test(message)) want = 'question';
   // A reply with only details ("a@b.com 1234") carries on the request we asked them about.
   if (want === 'question' && s.pending && (p.email || p.last4 || p.orderId)) want = s.pending;
   s.pending = want === 'question' ? null : want;
