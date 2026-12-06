@@ -23,6 +23,8 @@ export async function createHub(db: pg.Client): Promise<void> {
     id serial PRIMARY KEY, article_id text NOT NULL, ord int NOT NULL, text text NOT NULL, text_hash text NOT NULL,
     visibility text NOT NULL, model text NOT NULL, embedded_at timestamptz NOT NULL DEFAULT now(), embedding vector(${DIMS}) NOT NULL,
     UNIQUE (article_id, ord))`);
+  await db.query("ALTER TABLE chunks ADD COLUMN IF NOT EXISTS tsv tsvector GENERATED ALWAYS AS (to_tsvector('english', text)) STORED");
+  await db.query('CREATE INDEX IF NOT EXISTS chunks_tsv ON chunks USING gin (tsv)');
   await db.query('CREATE INDEX IF NOT EXISTS chunks_visibility ON chunks (visibility)');
   await db.query('CREATE INDEX IF NOT EXISTS chunks_hnsw ON chunks USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 64)');
 }
@@ -66,11 +68,34 @@ export async function syncHub(db: pg.Client): Promise<SyncReport> {
 
 export interface Hit { chunkId: number; articleId: string; visibility: string; text: string; distance: number }
 
-/** The k chunks closest to the question that this reader may see. */
-export async function search(db: pg.Client, reader: Reader, question: string, k = 5): Promise<Hit[]> {
+export const MODES = ['vector', 'keyword', 'hybrid'] as const;
+export type Mode = (typeof MODES)[number];
+
+/** How many results each list contributes before hybrid search merges them. */
+const POOL = 20;
+// Any word of the question may match (OR); plain AND matching finds almost nothing for questions.
+const TSQ = `SELECT to_tsquery('english', coalesce(string_agg(quote_literal(lexeme), ' | '), '')) AS q FROM unnest(to_tsvector('english', $4::text))`;
+const VEC = `SELECT id, row_number() OVER (ORDER BY embedding <=> $1::vector) AS r FROM chunks WHERE visibility = ANY($2) ORDER BY embedding <=> $1::vector LIMIT ${POOL}`;
+const KEY = `SELECT id, row_number() OVER (ORDER BY ts_rank_cd(tsv, q.q) DESC) AS r FROM chunks, q WHERE visibility = ANY($2) AND tsv @@ q.q ORDER BY ts_rank_cd(tsv, q.q) DESC LIMIT ${POOL}`;
+/** Each mode gives (id, rk): rk 1 is the best match. */
+const RANKED: Record<Mode, string> = {
+  vector: `WITH q AS (SELECT $4::text), v AS (${VEC}) SELECT id, r AS rk FROM v`,
+  keyword: `WITH q AS (${TSQ}), v AS (SELECT $1::vector), k AS (${KEY}) SELECT id, r AS rk FROM k`,
+  // Reciprocal rank fusion: each list adds 1 / (60 + rank).
+  hybrid: `WITH q AS (${TSQ}), v AS (${VEC}), k AS (${KEY})
+    SELECT id, row_number() OVER (ORDER BY coalesce(1.0 / (60 + v.r), 0) + coalesce(1.0 / (60 + k.r), 0) DESC, id) AS rk FROM v FULL JOIN k USING (id)`,
+};
+
+/**
+ * The k chunks that best answer the question and that this reader may see. Every mode filters by
+ * the reader's visibilities inside the query, so nothing else can ever come back.
+ */
+export async function search(db: pg.Client, reader: Reader, question: string, k = 5, mode: Mode = 'vector'): Promise<Hit[]> {
   const [v] = await embed([question]);
   const { rows } = await db.query(
-    `SELECT id, article_id, visibility, text, embedding <=> $1 AS distance FROM chunks
-     WHERE visibility = ANY($2) ORDER BY embedding <=> $1 LIMIT $3`, [toSql(v), allowed(reader), k]);
+    `WITH ranked AS (${RANKED[mode]})
+     SELECT c.id, c.article_id, c.visibility, c.text, c.embedding <=> $1::vector AS distance
+     FROM ranked JOIN chunks c USING (id) ORDER BY ranked.rk LIMIT $3`,
+    [toSql(v), allowed(reader), k, question]);
   return rows.map((r) => ({ chunkId: r.id, articleId: r.article_id, visibility: r.visibility, text: r.text, distance: Number(r.distance) }));
 }

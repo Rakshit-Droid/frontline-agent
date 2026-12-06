@@ -7,7 +7,7 @@
 import { allowed, READERS, readerName } from '../src/access.ts';
 import { allFacts } from '../src/company/facts.ts';
 import { connect } from '../src/db.ts';
-import { search, syncHub } from '../src/hub.ts';
+import { MODES, search, syncHub } from '../src/hub.ts';
 
 const db = await connect();
 const { rows: titles } = await db.query('SELECT title FROM articles');
@@ -17,14 +17,16 @@ let failures = 0;
 for (const r of READERS) {
   const ok = new Set<string>(allowed(r));
   let results = 0, leaks = 0;
-  for (const q of questions) {
-    for (const hit of await search(db, r, q, 10)) {
-      results++;
-      if (!ok.has(hit.visibility)) leaks++;
+  for (const mode of MODES) {
+    for (const q of questions) {
+      for (const hit of await search(db, r, q, 10, mode)) {
+        results++;
+        if (!ok.has(hit.visibility)) leaks++;
+      }
     }
   }
   failures += leaks;
-  console.log(`${readerName(r).padEnd(18)} ${questions.length} questions, ${results} results, ${leaks} leaks`);
+  console.log(`${readerName(r).padEnd(18)} ${questions.length} questions x ${MODES.length} search modes, ${results} results, ${leaks} leaks`);
 }
 
 await db.query('BEGIN');

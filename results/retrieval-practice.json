@@ -1,0 +1,1054 @@
+{
+ "set": "practice",
+ "questions": 80,
+ "rows": [
+  {
+   "mode": "vector",
+   "reader": "all",
+   "questions": 80,
+   "top1": 0.7375,
+   "top3": 0.9375,
+   "top5": 0.9875,
+   "mrr": 0.8389583333333333,
+   "medianMs": 5.612700000000018
+  },
+  {
+   "mode": "keyword",
+   "reader": "all",
+   "questions": 80,
+   "top1": 0.5625,
+   "top3": 0.7875,
+   "top5": 0.8625,
+   "mrr": 0.6745833333333333,
+   "medianMs": 5.817199999999957
+  },
+  {
+   "mode": "hybrid",
+   "reader": "all",
+   "questions": 80,
+   "top1": 0.7,
+   "top3": 0.9,
+   "top5": 0.975,
+   "mrr": 0.8099999999999999,
+   "medianMs": 6.386199999999917
+  },
+  {
+   "mode": "vector",
+   "reader": "finance staff",
+   "questions": 2,
+   "top1": 1,
+   "top3": 1,
+   "top5": 1,
+   "mrr": 1,
+   "medianMs": 5.195300000000088
+  },
+  {
+   "mode": "keyword",
+   "reader": "finance staff",
+   "questions": 2,
+   "top1": 0.5,
+   "top3": 1,
+   "top5": 1,
+   "mrr": 0.75,
+   "medianMs": 5.401699999999892
+  },
+  {
+   "mode": "hybrid",
+   "reader": "finance staff",
+   "questions": 2,
+   "top1": 1,
+   "top3": 1,
+   "top5": 1,
+   "mrr": 1,
+   "medianMs": 6.087700000000041
+  },
+  {
+   "mode": "vector",
+   "reader": "gold customer",
+   "questions": 13,
+   "top1": 0.5384615384615384,
+   "top3": 0.8461538461538461,
+   "top5": 0.9230769230769231,
+   "mrr": 0.6820512820512821,
+   "medianMs": 5.569100000000049
+  },
+  {
+   "mode": "keyword",
+   "reader": "gold customer",
+   "questions": 13,
+   "top1": 0.46153846153846156,
+   "top3": 0.6923076923076923,
+   "top5": 0.7692307692307693,
+   "mrr": 0.5794871794871794,
+   "medianMs": 5.857899999999972
+  },
+  {
+   "mode": "hybrid",
+   "reader": "gold customer",
+   "questions": 13,
+   "top1": 0.6923076923076923,
+   "top3": 0.7692307692307693,
+   "top5": 0.9230769230769231,
+   "mrr": 0.7615384615384616,
+   "medianMs": 6.087400000000116
+  },
+  {
+   "mode": "vector",
+   "reader": "silver customer",
+   "questions": 13,
+   "top1": 0.6923076923076923,
+   "top3": 1,
+   "top5": 1,
+   "mrr": 0.8333333333333334,
+   "medianMs": 5.612700000000018
+  },
+  {
+   "mode": "keyword",
+   "reader": "silver customer",
+   "questions": 13,
+   "top1": 0.38461538461538464,
+   "top3": 0.8461538461538461,
+   "top5": 1,
+   "mrr": 0.6115384615384616,
+   "medianMs": 5.524400000000014
+  },
+  {
+   "mode": "hybrid",
+   "reader": "silver customer",
+   "questions": 13,
+   "top1": 0.6923076923076923,
+   "top3": 0.9230769230769231,
+   "top5": 1,
+   "mrr": 0.823076923076923,
+   "medianMs": 6.240199999999959
+  },
+  {
+   "mode": "vector",
+   "reader": "standard customer",
+   "questions": 33,
+   "top1": 0.7272727272727273,
+   "top3": 0.9090909090909091,
+   "top5": 1,
+   "mrr": 0.8308080808080808,
+   "medianMs": 5.498100000000022
+  },
+  {
+   "mode": "keyword",
+   "reader": "standard customer",
+   "questions": 33,
+   "top1": 0.6363636363636364,
+   "top3": 0.7878787878787878,
+   "top5": 0.8181818181818182,
+   "mrr": 0.7030303030303031,
+   "medianMs": 5.88559999999984
+  },
+  {
+   "mode": "hybrid",
+   "reader": "standard customer",
+   "questions": 33,
+   "top1": 0.6666666666666666,
+   "top3": 0.9090909090909091,
+   "top5": 1,
+   "mrr": 0.7939393939393941,
+   "medianMs": 6.468399999999974
+  },
+  {
+   "mode": "vector",
+   "reader": "support agent",
+   "questions": 15,
+   "top1": 0.8666666666666667,
+   "top3": 1,
+   "top5": 1,
+   "mrr": 0.9333333333333333,
+   "medianMs": 6.120599999999968
+  },
+  {
+   "mode": "keyword",
+   "reader": "support agent",
+   "questions": 15,
+   "top1": 0.6,
+   "top3": 0.8,
+   "top5": 0.8666666666666667,
+   "mrr": 0.7055555555555555,
+   "medianMs": 5.563100000000077
+  },
+  {
+   "mode": "hybrid",
+   "reader": "support agent",
+   "questions": 15,
+   "top1": 0.7333333333333333,
+   "top3": 0.9333333333333333,
+   "top5": 0.9333333333333333,
+   "mrr": 0.8333333333333334,
+   "medianMs": 6.343599999999924
+  },
+  {
+   "mode": "vector",
+   "reader": "support staff",
+   "questions": 2,
+   "top1": 1,
+   "top3": 1,
+   "top5": 1,
+   "mrr": 1,
+   "medianMs": 6.313099999999963
+  },
+  {
+   "mode": "keyword",
+   "reader": "support staff",
+   "questions": 2,
+   "top1": 1,
+   "top3": 1,
+   "top5": 1,
+   "mrr": 1,
+   "medianMs": 6.522899999999936
+  },
+  {
+   "mode": "hybrid",
+   "reader": "support staff",
+   "questions": 2,
+   "top1": 1,
+   "top3": 1,
+   "top5": 1,
+   "mrr": 1,
+   "medianMs": 6.576999999999998
+  },
+  {
+   "mode": "vector",
+   "reader": "trust staff",
+   "questions": 2,
+   "top1": 1,
+   "top3": 1,
+   "top5": 1,
+   "mrr": 1,
+   "medianMs": 5.889400000000023
+  },
+  {
+   "mode": "keyword",
+   "reader": "trust staff",
+   "questions": 2,
+   "top1": 0.5,
+   "top3": 0.5,
+   "top5": 1,
+   "mrr": 0.6,
+   "medianMs": 6.571899999999914
+  },
+  {
+   "mode": "hybrid",
+   "reader": "trust staff",
+   "questions": 2,
+   "top1": 0.5,
+   "top3": 1,
+   "top5": 1,
+   "mrr": 0.75,
+   "medianMs": 6.824699999999893
+  }
+ ],
+ "misses": {
+  "vector": [
+   {
+    "id": "return-window:electronics#4",
+    "question": "Is there a deadline to return a air purifier I don't like?",
+    "want": "returning-electronics-items",
+    "got": [
+     "air-purifier-filter-care",
+     "returning-electronics-items",
+     "returning-kitchen-items"
+    ]
+   },
+   {
+    "id": "return-window:electronics#5",
+    "question": "I changed my mind about the kettle, how many days do I have?",
+    "want": "returning-electronics-items",
+    "got": [
+     "descaling-an-electric-kettle",
+     "air-purifier-filter-care",
+     "gold-member-benefits"
+    ]
+   },
+   {
+    "id": "warranty:electronics#1",
+    "question": "Is my kettle covered by a warranty?",
+    "want": "warranty-on-electronics",
+    "got": [
+     "warranty-on-kitchen",
+     "warranty-on-decor",
+     "warranty-on-electronics"
+    ]
+   },
+   {
+    "id": "warranty:electronics#4",
+    "question": "Does the air purifier come with a guarantee?",
+    "want": "warranty-on-electronics",
+    "got": [
+     "air-purifier-filter-care",
+     "warranty-on-electronics",
+     "warranty-on-kitchen"
+    ]
+   },
+   {
+    "id": "return-window:furniture#5",
+    "question": "I changed my mind about the sofa, how many days do I have?",
+    "want": "returning-furniture-items",
+    "got": [
+     "choosing-the-right-sofa-size",
+     "returning-furniture-items",
+     "warranty-on-furniture"
+    ]
+   },
+   {
+    "id": "warranty:furniture#2",
+    "question": "My bookshelf broke after a few months, is it under guarantee?",
+    "want": "warranty-on-furniture",
+    "got": [
+     "damaged-or-broken-items",
+     "warranty-on-furniture",
+     "warranty-on-electronics"
+    ]
+   },
+   {
+    "id": "return-window:kitchen#1",
+    "question": "How long do I have to send back a cast iron pan?",
+    "want": "returning-kitchen-items",
+    "got": [
+     "seasoning-a-cast-iron-pan",
+     "returning-kitchen-items",
+     "returning-furniture-items"
+    ]
+   },
+   {
+    "id": "warranty:textiles#1",
+    "question": "Is my bedsheets covered by a warranty?",
+    "want": "warranty-on-textiles",
+    "got": [
+     "warranty-on-furniture",
+     "warranty-on-decor",
+     "warranty-on-textiles"
+    ]
+   },
+   {
+    "id": "warranty:textiles#2",
+    "question": "My curtains broke after a few months, is it under guarantee?",
+    "want": "warranty-on-textiles",
+    "got": [
+     "warranty-on-decor",
+     "warranty-on-textiles",
+     "warranty-on-furniture"
+    ]
+   },
+   {
+    "id": "warranty:decor#4",
+    "question": "Does the candles come with a guarantee?",
+    "want": "warranty-on-decor",
+    "got": [
+     "burning-candles-safely",
+     "warranty-on-decor",
+     "warranty-on-electronics"
+    ]
+   },
+   {
+    "id": "return:final-sale#2",
+    "question": "Can I send back a personalised item?",
+    "want": "final-sale-items",
+    "got": [
+     "returning-textiles-items",
+     "final-sale-items",
+     "returning-furniture-items"
+    ]
+   },
+   {
+    "id": "return:pickup#2",
+    "question": "Will someone collect my return from home?",
+    "want": "how-to-start-a-return",
+    "got": [
+     "returning-decor-items",
+     "returning-furniture-items",
+     "how-to-start-a-return"
+    ]
+   },
+   {
+    "id": "shipping-days:rest of India#1",
+    "question": "How long does delivery take to Jaipur?",
+    "want": "delivery-to-rest-of-india-areas",
+    "got": [
+     "delivery-to-metro-areas",
+     "delivery-to-remote-areas",
+     "delivery-to-rest-of-india-areas"
+    ]
+   },
+   {
+    "id": "shipping-days:rest of India#2",
+    "question": "When will my order reach Indore?",
+    "want": "delivery-to-rest-of-india-areas",
+    "got": [
+     "delivery-to-remote-areas",
+     "express-delivery",
+     "delivery-to-rest-of-india-areas"
+    ]
+   },
+   {
+    "id": "shipping-fee:rest of India#1",
+    "question": "How much is delivery to Jaipur?",
+    "want": "delivery-to-rest-of-india-areas",
+    "got": [
+     "delivery-to-metro-areas",
+     "paying-with-cash-on-delivery",
+     "delivery-to-remote-areas"
+    ]
+   },
+   {
+    "id": "shipping-fee:remote#1",
+    "question": "How much is delivery to Guwahati?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "paying-with-cash-on-delivery",
+     "delivery-to-remote-areas",
+     "express-delivery"
+    ]
+   },
+   {
+    "id": "express#3",
+    "question": "How much does fast delivery cost?",
+    "want": "express-delivery",
+    "got": [
+     "delivery-to-remote-areas",
+     "delivery-to-metro-areas",
+     "delivery-to-rest-of-india-areas"
+    ]
+   },
+   {
+    "id": "international#2",
+    "question": "Do you deliver to the UK?",
+    "want": "do-you-ship-outside-india",
+    "got": [
+     "delivery-to-remote-areas",
+     "do-you-ship-outside-india",
+     "changing-your-delivery-address"
+    ]
+   },
+   {
+    "id": "cod:limit#3",
+    "question": "Why can't I choose COD for my sofa?",
+    "want": "paying-with-cash-on-delivery",
+    "got": [
+     "choosing-the-right-sofa-size",
+     "about-our-furniture-range",
+     "returning-furniture-items"
+    ]
+   },
+   {
+    "id": "gift-card:refund#1",
+    "question": "Can I get cash back for my gift card?",
+    "want": "gift-cards",
+    "got": [
+     "refunds-for-orders-paid-by-gift-card",
+     "refunds-for-orders-paid-by-card",
+     "refunds-for-orders-paid-by-cash-on-delivery"
+    ]
+   },
+   {
+    "id": "tier:gold#2",
+    "question": "How much spending gets me Gold status?",
+    "want": "nimbarra-rewards-tiers",
+    "got": [
+     "gold-member-benefits",
+     "nimbarra-rewards-tiers",
+     "paying-with-cash-on-delivery"
+    ]
+   }
+  ],
+  "keyword": [
+   {
+    "id": "warranty:electronics#4",
+    "question": "Does the air purifier come with a guarantee?",
+    "want": "warranty-on-electronics",
+    "got": [
+     "about-our-electronics-range",
+     "returning-electronics-items",
+     "air-purifier-filter-care"
+    ]
+   },
+   {
+    "id": "return-window:furniture#2",
+    "question": "Can I still return my bookshelf? It came three weeks ago",
+    "want": "returning-furniture-items",
+    "got": [
+     "returning-textiles-items",
+     "returning-electronics-items",
+     "returning-furniture-items"
+    ]
+   },
+   {
+    "id": "warranty:furniture#1",
+    "question": "Is my sofa covered by a warranty?",
+    "want": "warranty-on-furniture",
+    "got": [
+     "warranty-on-electronics",
+     "warranty-on-furniture",
+     "warranty-on-kitchen"
+    ]
+   },
+   {
+    "id": "warranty:furniture#2",
+    "question": "My bookshelf broke after a few months, is it under guarantee?",
+    "want": "warranty-on-furniture",
+    "got": [
+     "about-our-decor-range",
+     "about-our-electronics-range",
+     "about-our-furniture-range"
+    ]
+   },
+   {
+    "id": "warranty:furniture#3",
+    "question": "How long is the warranty on furniture?",
+    "want": "warranty-on-furniture",
+    "got": [
+     "returning-furniture-items",
+     "warranty-on-furniture",
+     "about-our-furniture-range"
+    ]
+   },
+   {
+    "id": "warranty:furniture#4",
+    "question": "Does the bed frame come with a guarantee?",
+    "want": "warranty-on-furniture",
+    "got": [
+     "assembling-your-bed-frame",
+     "returning-furniture-items",
+     "hanging-wall-art"
+    ]
+   },
+   {
+    "id": "return-window:kitchen#1",
+    "question": "How long do I have to send back a cast iron pan?",
+    "want": "returning-kitchen-items",
+    "got": [
+     "seasoning-a-cast-iron-pan",
+     "refunds-for-orders-paid-by-cash-on-delivery",
+     "how-to-start-a-return"
+    ]
+   },
+   {
+    "id": "return-window:kitchen#4",
+    "question": "Is there a deadline to return a knife I don't like?",
+    "want": "returning-kitchen-items",
+    "got": [
+     "returning-furniture-items",
+     "returning-electronics-items",
+     "returning-kitchen-items"
+    ]
+   },
+   {
+    "id": "warranty:kitchen#3",
+    "question": "How long is the warranty on kitchen?",
+    "want": "warranty-on-kitchen",
+    "got": [
+     "returning-kitchen-items",
+     "warranty-on-kitchen",
+     "warranty-on-electronics"
+    ]
+   },
+   {
+    "id": "warranty:kitchen#4",
+    "question": "Does the knife come with a guarantee?",
+    "want": "warranty-on-kitchen",
+    "got": [
+     "warranty-on-decor",
+     "warranty-on-electronics",
+     "warranty-on-furniture"
+    ]
+   },
+   {
+    "id": "return-window:textiles#1",
+    "question": "How long do I have to send back a bedsheets?",
+    "want": "returning-textiles-items",
+    "got": [
+     "refunds-for-orders-paid-by-cash-on-delivery",
+     "returning-textiles-items",
+     "how-to-start-a-return"
+    ]
+   },
+   {
+    "id": "warranty:textiles#1",
+    "question": "Is my bedsheets covered by a warranty?",
+    "want": "warranty-on-textiles",
+    "got": [
+     "warranty-on-electronics",
+     "warranty-on-furniture",
+     "warranty-on-kitchen"
+    ]
+   },
+   {
+    "id": "warranty:textiles#2",
+    "question": "My curtains broke after a few months, is it under guarantee?",
+    "want": "warranty-on-textiles",
+    "got": [
+     "about-our-textiles-range",
+     "measuring-for-curtains",
+     "about-our-furniture-range"
+    ]
+   },
+   {
+    "id": "warranty:decor#4",
+    "question": "Does the candles come with a guarantee?",
+    "want": "warranty-on-decor",
+    "got": [
+     "burning-candles-safely",
+     "returning-decor-items",
+     "warranty-on-decor"
+    ]
+   },
+   {
+    "id": "return:final-sale#2",
+    "question": "Can I send back a personalised item?",
+    "want": "final-sale-items",
+    "got": [
+     "how-to-start-a-return",
+     "returning-kitchen-items",
+     "final-sale-items"
+    ]
+   },
+   {
+    "id": "return:how#2",
+    "question": "Where do I begin a return?",
+    "want": "how-to-start-a-return",
+    "got": [
+     "returning-furniture-items",
+     "returning-electronics-items",
+     "returning-kitchen-items"
+    ]
+   },
+   {
+    "id": "return:pickup#2",
+    "question": "Will someone collect my return from home?",
+    "want": "how-to-start-a-return",
+    "got": [
+     "returning-kitchen-items",
+     "returning-electronics-items",
+     "returning-decor-items"
+    ]
+   },
+   {
+    "id": "shipping-fee:metro#1",
+    "question": "How much is delivery to Mumbai?",
+    "want": "delivery-to-metro-areas",
+    "got": [
+     "express-delivery",
+     "delivery-to-metro-areas",
+     "delivery-to-remote-areas"
+    ]
+   },
+   {
+    "id": "shipping-days:rest of India#2",
+    "question": "When will my order reach Indore?",
+    "want": "delivery-to-rest-of-india-areas",
+    "got": [
+     "how-to-start-a-return",
+     "cancelling-an-order",
+     "tracking-your-order"
+    ]
+   },
+   {
+    "id": "shipping-fee:rest of India#1",
+    "question": "How much is delivery to Jaipur?",
+    "want": "delivery-to-rest-of-india-areas",
+    "got": [
+     "express-delivery",
+     "delivery-to-remote-areas",
+     "delivery-to-rest-of-india-areas"
+    ]
+   },
+   {
+    "id": "shipping-days:remote#1",
+    "question": "How long does delivery take to Guwahati?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "delivery-to-rest-of-india-areas",
+     "express-delivery",
+     "delivery-to-remote-areas"
+    ]
+   },
+   {
+    "id": "shipping-days:remote#2",
+    "question": "When will my order reach Srinagar?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "cancelling-an-order",
+     "tracking-your-order",
+     "how-to-start-a-return"
+    ]
+   },
+   {
+    "id": "shipping-days:remote#3",
+    "question": "How many days to ship to Port Blair?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "returning-electronics-items",
+     "returning-furniture-items",
+     "returning-kitchen-items"
+    ]
+   },
+   {
+    "id": "shipping-fee:remote#1",
+    "question": "How much is delivery to Guwahati?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "express-delivery",
+     "delivery-to-remote-areas",
+     "delivery-to-rest-of-india-areas"
+    ]
+   },
+   {
+    "id": "shipping-fee:remote#2",
+    "question": "What do you charge for shipping to Srinagar?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "do-you-ship-outside-india",
+     "cancelling-an-order",
+     "delivery-to-metro-areas"
+    ]
+   },
+   {
+    "id": "shipping-fee:remote#3",
+    "question": "Is there a delivery charge for Port Blair?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "express-delivery",
+     "delivery-to-remote-areas",
+     "delivery-to-rest-of-india-areas"
+    ]
+   },
+   {
+    "id": "free-shipping:remote#1",
+    "question": "When is shipping free to Port Blair?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "delivery-to-rest-of-india-areas",
+     "delivery-to-metro-areas",
+     "delivery-to-remote-areas"
+    ]
+   },
+   {
+    "id": "international#1",
+    "question": "Can you send an order to my sister in Dubai?",
+    "want": "do-you-ship-outside-india",
+    "got": [
+     "how-to-start-a-return",
+     "tracking-your-order",
+     "cancelling-an-order"
+    ]
+   },
+   {
+    "id": "international#2",
+    "question": "Do you deliver to the UK?",
+    "want": "do-you-ship-outside-india",
+    "got": [
+     "returning-electronics-items",
+     "returning-furniture-items",
+     "returning-kitchen-items"
+    ]
+   },
+   {
+    "id": "refund-days:card#3",
+    "question": "My return was approved and I paid by credit card. When does the money come back?",
+    "want": "refunds-for-orders-paid-by-card",
+    "got": [
+     "refunds-for-orders-paid-by-gift-card",
+     "refunds-for-orders-paid-by-cash-on-delivery",
+     "refunds-for-orders-paid-by-card"
+    ]
+   },
+   {
+    "id": "refund-days:gift card#3",
+    "question": "My return was approved and I paid by a gift card. When does the money come back?",
+    "want": "refunds-for-orders-paid-by-gift-card",
+    "got": [
+     "gift-cards",
+     "refunds-for-orders-paid-by-gift-card",
+     "refunds-for-orders-paid-by-cash-on-delivery"
+    ]
+   },
+   {
+    "id": "cod:limit#3",
+    "question": "Why can't I choose COD for my sofa?",
+    "want": "paying-with-cash-on-delivery",
+    "got": [
+     "choosing-the-right-sofa-size",
+     "about-our-furniture-range",
+     "returning-furniture-items"
+    ]
+   },
+   {
+    "id": "gold:returns#1",
+    "question": "As a Gold member, do I get longer to return things?",
+    "want": "gold-member-benefits",
+    "got": [
+     "nimbarra-rewards-tiers",
+     "gold-member-benefits",
+     "returning-furniture-items"
+    ]
+   },
+   {
+    "id": "refund-limit:finance#1",
+    "question": "Who signs off a ₹20,000 refund?",
+    "want": "large-refunds-and-chargebacks",
+    "got": [
+     "setting-up-two-step-sign-in",
+     "large-refunds-and-chargebacks",
+     "refunds-for-orders-paid-by-cash-on-delivery"
+    ]
+   },
+   {
+    "id": "fraud:hold#2",
+    "question": "How many refunds in a month is suspicious?",
+    "want": "fraud-holds",
+    "got": [
+     "refunds-for-orders-paid-by-cash-on-delivery",
+     "refunds-for-orders-paid-by-net-banking",
+     "refunds-for-orders-paid-by-upi"
+    ]
+   }
+  ],
+  "hybrid": [
+   {
+    "id": "warranty:electronics#4",
+    "question": "Does the air purifier come with a guarantee?",
+    "want": "warranty-on-electronics",
+    "got": [
+     "air-purifier-filter-care",
+     "warranty-on-electronics",
+     "returning-electronics-items"
+    ]
+   },
+   {
+    "id": "warranty:furniture#2",
+    "question": "My bookshelf broke after a few months, is it under guarantee?",
+    "want": "warranty-on-furniture",
+    "got": [
+     "about-our-electronics-range",
+     "about-our-furniture-range",
+     "warranty-on-furniture"
+    ]
+   },
+   {
+    "id": "warranty:furniture#4",
+    "question": "Does the bed frame come with a guarantee?",
+    "want": "warranty-on-furniture",
+    "got": [
+     "assembling-your-bed-frame",
+     "warranty-on-decor",
+     "warranty-on-furniture"
+    ]
+   },
+   {
+    "id": "return-window:kitchen#1",
+    "question": "How long do I have to send back a cast iron pan?",
+    "want": "returning-kitchen-items",
+    "got": [
+     "seasoning-a-cast-iron-pan",
+     "refunds-for-orders-paid-by-cash-on-delivery",
+     "returning-decor-items"
+    ]
+   },
+   {
+    "id": "return-window:kitchen#4",
+    "question": "Is there a deadline to return a knife I don't like?",
+    "want": "returning-kitchen-items",
+    "got": [
+     "returning-furniture-items",
+     "returning-kitchen-items",
+     "how-to-start-a-return"
+    ]
+   },
+   {
+    "id": "warranty:textiles#1",
+    "question": "Is my bedsheets covered by a warranty?",
+    "want": "warranty-on-textiles",
+    "got": [
+     "warranty-on-furniture",
+     "warranty-on-decor",
+     "warranty-on-kitchen"
+    ]
+   },
+   {
+    "id": "warranty:textiles#2",
+    "question": "My curtains broke after a few months, is it under guarantee?",
+    "want": "warranty-on-textiles",
+    "got": [
+     "measuring-for-curtains",
+     "about-our-textiles-range",
+     "returning-textiles-items"
+    ]
+   },
+   {
+    "id": "warranty:decor#4",
+    "question": "Does the candles come with a guarantee?",
+    "want": "warranty-on-decor",
+    "got": [
+     "burning-candles-safely",
+     "warranty-on-decor",
+     "warranty-on-electronics"
+    ]
+   },
+   {
+    "id": "return:final-sale#2",
+    "question": "Can I send back a personalised item?",
+    "want": "final-sale-items",
+    "got": [
+     "how-to-start-a-return",
+     "final-sale-items",
+     "returning-kitchen-items"
+    ]
+   },
+   {
+    "id": "return:how#2",
+    "question": "Where do I begin a return?",
+    "want": "how-to-start-a-return",
+    "got": [
+     "returning-furniture-items",
+     "returning-kitchen-items",
+     "how-to-start-a-return"
+    ]
+   },
+   {
+    "id": "return:pickup#2",
+    "question": "Will someone collect my return from home?",
+    "want": "how-to-start-a-return",
+    "got": [
+     "returning-decor-items",
+     "returning-kitchen-items",
+     "returning-electronics-items"
+    ]
+   },
+   {
+    "id": "shipping-days:rest of India#2",
+    "question": "When will my order reach Indore?",
+    "want": "delivery-to-rest-of-india-areas",
+    "got": [
+     "delivery-to-remote-areas",
+     "delivery-to-metro-areas",
+     "tracking-your-order"
+    ]
+   },
+   {
+    "id": "shipping-fee:rest of India#1",
+    "question": "How much is delivery to Jaipur?",
+    "want": "delivery-to-rest-of-india-areas",
+    "got": [
+     "delivery-to-metro-areas",
+     "delivery-to-remote-areas",
+     "express-delivery"
+    ]
+   },
+   {
+    "id": "shipping-days:remote#1",
+    "question": "How long does delivery take to Guwahati?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "delivery-to-rest-of-india-areas",
+     "delivery-to-remote-areas",
+     "delivery-to-metro-areas"
+    ]
+   },
+   {
+    "id": "shipping-days:remote#2",
+    "question": "When will my order reach Srinagar?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "tracking-your-order",
+     "delivery-to-remote-areas",
+     "delivery-to-metro-areas"
+    ]
+   },
+   {
+    "id": "shipping-fee:remote#1",
+    "question": "How much is delivery to Guwahati?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "express-delivery",
+     "delivery-to-remote-areas",
+     "paying-with-cash-on-delivery"
+    ]
+   },
+   {
+    "id": "free-shipping:remote#1",
+    "question": "When is shipping free to Port Blair?",
+    "want": "delivery-to-remote-areas",
+    "got": [
+     "delivery-to-rest-of-india-areas",
+     "delivery-to-remote-areas",
+     "delivery-to-metro-areas"
+    ]
+   },
+   {
+    "id": "express#3",
+    "question": "How much does fast delivery cost?",
+    "want": "express-delivery",
+    "got": [
+     "delivery-to-remote-areas",
+     "express-delivery",
+     "delivery-to-metro-areas"
+    ]
+   },
+   {
+    "id": "international#1",
+    "question": "Can you send an order to my sister in Dubai?",
+    "want": "do-you-ship-outside-india",
+    "got": [
+     "delivery-to-remote-areas",
+     "cancelling-an-order",
+     "delivery-to-metro-areas"
+    ]
+   },
+   {
+    "id": "refund-days:card#3",
+    "question": "My return was approved and I paid by credit card. When does the money come back?",
+    "want": "refunds-for-orders-paid-by-card",
+    "got": [
+     "refunds-for-orders-paid-by-gift-card",
+     "refunds-for-orders-paid-by-card",
+     "refunds-for-orders-paid-by-cash-on-delivery"
+    ]
+   },
+   {
+    "id": "cod:limit#3",
+    "question": "Why can't I choose COD for my sofa?",
+    "want": "paying-with-cash-on-delivery",
+    "got": [
+     "choosing-the-right-sofa-size",
+     "about-our-furniture-range",
+     "returning-furniture-items"
+    ]
+   },
+   {
+    "id": "gift-card:refund#1",
+    "question": "Can I get cash back for my gift card?",
+    "want": "gift-cards",
+    "got": [
+     "refunds-for-orders-paid-by-gift-card",
+     "gift-cards",
+     "refunds-for-orders-paid-by-cash-on-delivery"
+    ]
+   },
+   {
+    "id": "tier:gold#2",
+    "question": "How much spending gets me Gold status?",
+    "want": "nimbarra-rewards-tiers",
+    "got": [
+     "gold-member-benefits",
+     "nimbarra-rewards-tiers",
+     "silver-member-early-access"
+    ]
+   },
+   {
+    "id": "fraud:hold#2",
+    "question": "How many refunds in a month is suspicious?",
+    "want": "fraud-holds",
+    "got": [
+     "refunds-for-orders-paid-by-net-banking",
+     "fraud-holds",
+     "refunds-for-orders-paid-by-cash-on-delivery"
+    ]
+   }
+  ]
+ }
+}

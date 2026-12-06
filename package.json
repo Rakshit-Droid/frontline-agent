@@ -15,7 +15,8 @@
                     "check":  "tsc --noEmit \u0026\u0026 node --test \"test/*.test.ts\"",
                     "load:company":  "node --env-file=.env scripts/load-company.ts",
                     "hub:build":  "node --env-file=.env scripts/build-hub.ts",
-                    "hub:check":  "node --env-file=.env scripts/check-hub.ts"
+                    "hub:check":  "node --env-file=.env scripts/check-hub.ts",
+                    "eval:retrieval":  "node --env-file=.env scripts/eval-retrieval.ts"
                 },
     "dependencies":  {
                          "@huggingface/transformers":  "^4.3.2",
