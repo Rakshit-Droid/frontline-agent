@@ -30,7 +30,7 @@ for (const q of questions) {
   const found = a.hits.some((h) => h.articleId === q.articleId);
   rows.push({
     id: q.id, question: q.text, kind: 'answerable', expected: facts.get(q.factId)!.answer, reply: a.text, known: a.known, rejected: a.rejected,
-    correct: a.known && isCorrect(q.factId, facts.get(q.factId)!.answer, a.text), citedRight: a.cited.includes(q.articleId),
+    correct: a.known && isCorrect(q.factId, facts.get(q.factId)!.answer, a.text, q.id), citedRight: a.cited.includes(q.articleId),
     sourceFound: found, ms: a.ms, tokens: a.inputTokens + a.outputTokens,
   });
   process.stdout.write(rows.at(-1)!.correct ? '.' : 'x');

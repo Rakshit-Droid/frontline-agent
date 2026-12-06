@@ -43,6 +43,23 @@ describe('isCorrect', () => {
   it('needs every number of the fact', () => {
     assert.ok(!isCorrect('refund-days:UPI', '2 to 3 business days', 'It takes about 3 days.'));
   });
+  it('marks a wrong yes or no as wrong, even with the right number', () => {
+    // Electronics have 10 days; the lamp came three weeks ago, so the answer must be no.
+    assert.ok(!isCorrect('return-window:electronics', 'within 10 days of delivery', 'Yes, you can return it within 10 days of delivery.', 'return-window:electronics#2'));
+    assert.ok(isCorrect('return-window:electronics', 'within 10 days of delivery', "Sorry, it's too late: electronics can't be returned after 10 days.", 'return-window:electronics#2'));
+    // Furniture has 30 days, so three weeks is fine.
+    assert.ok(isCorrect('return-window:furniture', 'within 30 days of delivery', 'Yes, you have 30 days from delivery.', 'return-window:furniture#2'));
+  });
+  it('accepts the right yes or no to a one-case question without the limit repeated', () => {
+    assert.ok(isCorrect('cod:limit', 'up to ₹10,000', 'No, you cannot pay cash for a ₹15,000 order.', 'cod:limit#1'));
+    assert.ok(!isCorrect('cod:limit', 'up to ₹10,000', 'Yes, cash on delivery is fine for that.', 'cod:limit#1'));
+    assert.ok(isCorrect('refund-limit:lead', 'up to ₹10,000 need a team lead', 'Yes, you need a team lead for a ₹9,000 refund.', 'refund-limit:lead#2'));
+  });
+  it('catches a "yes" that contradicts itself about a warranty', () => {
+    assert.ok(!isCorrect('warranty:kitchen', '6-month warranty', 'Yes, knives do not come with a manufacturer warranty, it is 6 months.'));
+    assert.ok(!isCorrect('warranty:textiles', 'no manufacturer warranty', 'Yes, your bedsheets are covered by a warranty.', 'warranty:textiles#1'));
+    assert.ok(isCorrect('warranty:textiles', 'no manufacturer warranty', 'No, textiles come with no manufacturer warranty.', 'warranty:textiles#1'));
+  });
   it('has marking words for every fact without a number', () => {
     for (const f of allFacts()) assert.doesNotThrow(() => isCorrect(f.id, f.answer, 'x'), f.id);
   });

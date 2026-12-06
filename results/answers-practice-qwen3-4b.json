@@ -4,14 +4,14 @@
   "set": "practice",
   "answerable": 80,
   "refuse": 10,
-  "correct": 66,
-  "wrongButConfident": 4,
-  "saidDontKnow": 10,
+  "correct": 65,
+  "wrongButConfident": 6,
+  "saidDontKnow": 9,
   "dontKnowWhenSourceMissing": 1,
   "sourceMissing": 1,
-  "citedRightArticle": 66,
+  "citedRightArticle": 65,
   "refusedCorrectly": 10,
-  "medianMs": 3090.077000000005,
+  "medianMs": 2933.7864999999874,
   "costRupees": 0
  },
  "rows": [
@@ -22,10 +22,10 @@
    "expected": "within 10 days of delivery",
    "reply": "Yes, you can return your smart lamp as long as it is unused and in its original packaging. The return window starts on the day the courier marked the order as delivered, and you have 10 days from that date to return electronics items.",
    "known": true,
-   "correct": true,
+   "correct": false,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 4317.5056,
+   "ms": 5245.064100000003,
    "tokens": 638
   },
   {
@@ -38,7 +38,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3280.4825,
+   "ms": 3707.203899999993,
    "tokens": 620
   },
   {
@@ -51,7 +51,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2059.0455,
+   "ms": 1994.6662999999971,
    "tokens": 493
   },
   {
@@ -64,7 +64,7 @@
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 2581.0503000000026,
+   "ms": 2766.2198999999964,
    "tokens": 491
   },
   {
@@ -77,7 +77,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2155.2095999999983,
+   "ms": 2175.030899999998,
    "tokens": 535
   },
   {
@@ -85,13 +85,13 @@
    "question": "Does the air purifier come with a guarantee?",
    "kind": "answerable",
    "expected": "12-month warranty",
-   "reply": "Yes, the air purifier filter care instructions mention that the main filter usually needs replacing every six to nine months, but the warranty information for electronics (which would include air purifiers) states a 12-month warranty from the date of delivery. The warranty covers manufacturing faults, not wear and tear, accidents or misuse.",
+   "reply": "Yes, the air purifier filter care instructions mention that the main filter usually needs replacing every six to nine months, but the warranty information for electronics (source [2]) states that electronics come with a 12-month warranty from the date of delivery. Since air purifiers are typically considered electronics, the air purifier comes with a 12-month warranty.",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 6361.6806,
-   "tokens": 538
+   "ms": 6732.356599999999,
+   "tokens": 546
   },
   {
    "id": "return-window:furniture#2",
@@ -103,7 +103,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 5438.946,
+   "ms": 11061.009000000005,
    "tokens": 698
   },
   {
@@ -116,7 +116,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3308.3960000000006,
+   "ms": 3427.7858000000124,
    "tokens": 535
   },
   {
@@ -129,7 +129,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 4460.320599999999,
+   "ms": 4192.288299999986,
    "tokens": 532
   },
   {
@@ -137,26 +137,26 @@
    "question": "My bookshelf broke after a few months, is it under guarantee?",
    "kind": "answerable",
    "expected": "24-month warranty",
-   "reply": "Yes, your bookshelf is covered under the 24-month warranty for furniture as it broke after a few months. Report it with your order number, description of the fault, and photos/videos.",
+   "reply": "Yes, your bookshelf is covered under the 24-month warranty for furniture as it broke after a few months, which is within the warranty period. Please provide your order number, description of the fault, and photos/videos to claim.",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 5057.322499999995,
-   "tokens": 503
+   "ms": 5238.838600000017,
+   "tokens": 511
   },
   {
    "id": "warranty:furniture#3",
    "question": "How long is the warranty on furniture?",
    "kind": "answerable",
    "expected": "24-month warranty",
-   "reply": "24 months",
+   "reply": "24-month warranty from the date of delivery",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2318.2485000000015,
-   "tokens": 497
+   "ms": 2476.8867000000027,
+   "tokens": 503
   },
   {
    "id": "warranty:furniture#4",
@@ -168,7 +168,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 6018.507899999997,
+   "ms": 5882.688400000014,
    "tokens": 510
   },
   {
@@ -181,7 +181,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3150.6860000000015,
+   "ms": 3156.7690000000002,
    "tokens": 619
   },
   {
@@ -189,13 +189,13 @@
    "question": "Can I still return my dinner set? It came three weeks ago",
    "kind": "answerable",
    "expected": "within 30 days of delivery",
-   "reply": "Yes, you can still return your dinner set as long as it is unused and in original packaging. The return window starts on the day the courier marked delivery, and dinner sets are covered under 30-day returns.",
+   "reply": "Yes, you can still return your dinner set as long as it is unused and in its original packaging. The return window starts on the day the courier marked the order as delivered, and you have 30 days from that date to return it.",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 5336.551500000001,
-   "tokens": 694
+   "ms": 5937.519900000014,
+   "tokens": 700
   },
   {
    "id": "return-window:kitchen#4",
@@ -207,7 +207,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 4841.039600000004,
+   "ms": 5008.703199999989,
    "tokens": 605
   },
   {
@@ -220,7 +220,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2285.200899999996,
+   "ms": 2153.15830000001,
    "tokens": 529
   },
   {
@@ -228,13 +228,13 @@
    "question": "Does the knife come with a guarantee?",
    "kind": "answerable",
    "expected": "6-month warranty",
-   "reply": "Yes, knives do not come with a manufacturer warranty, but you can keep them sharp by honing the blade before each use and sharpening on a whetstone every few months. Never put good knives in the dishwasher.",
+   "reply": "Yes, knives do not come with a manufacturer warranty, but they are covered under the general return policy for textiles and decor if damaged or faulty. To report issues, write to support with your order number, description of fault, and photo or video.",
    "known": true,
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 5300.960600000006,
-   "tokens": 482
+   "ms": 5488.274700000009,
+   "tokens": 493
   },
   {
    "id": "return-window:textiles#1",
@@ -246,7 +246,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2476.4330000000045,
+   "ms": 2543.024300000019,
    "tokens": 589
   },
   {
@@ -256,10 +256,10 @@
    "expected": "within 15 days of delivery",
    "reply": "Yes, you can return your curtains as long as they are unused and in their original packaging. The return window starts on the day the courier marked the order as delivered, and you have 15 days from that date to return.",
    "known": true,
-   "correct": true,
+   "correct": false,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 5532.120800000004,
+   "ms": 5283.781499999983,
    "tokens": 637
   },
   {
@@ -272,7 +272,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2319.1492,
+   "ms": 2228.5342999999993,
    "tokens": 542
   },
   {
@@ -280,26 +280,26 @@
    "question": "Is my bedsheets covered by a warranty?",
    "kind": "answerable",
    "expected": "no manufacturer warranty",
-   "reply": "Yes, your cotton bedsheets are covered by a warranty as per source [5].",
+   "reply": "Yes, your cotton bedsheets are covered by a 24-month warranty as per source [1].",
    "known": true,
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 3090.077000000005,
-   "tokens": 459
+   "ms": 3865.108200000017,
+   "tokens": 463
   },
   {
    "id": "warranty:textiles#2",
    "question": "My curtains broke after a few months, is it under guarantee?",
    "kind": "answerable",
    "expected": "no manufacturer warranty",
-   "reply": "Yes, your curtains are covered under the 24-month warranty for furniture as they are considered textiles. Please report the damage within 48 hours with photos and order number for a replacement or refund.",
+   "reply": "Yes, your curtains are covered under the 24-month warranty for furniture as they are textiles. Please report the damage within 48 hours with photos and order number for a replacement or refund.",
    "known": true,
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 5772.960200000001,
-   "tokens": 472
+   "ms": 5280.354399999982,
+   "tokens": 471
   },
   {
    "id": "return-window:decor#1",
@@ -311,7 +311,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2656.1420999999973,
+   "ms": 2726.277400000021,
    "tokens": 651
   },
   {
@@ -324,7 +324,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2245.930800000002,
+   "ms": 2434.432700000005,
    "tokens": 607
   },
   {
@@ -337,7 +337,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2808.2733000000007,
+   "ms": 3075.372100000008,
    "tokens": 540
   },
   {
@@ -350,7 +350,7 @@
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 3816.383099999992,
+   "ms": 4210.688499999989,
    "tokens": 526
   },
   {
@@ -358,13 +358,13 @@
    "question": "Can I send back a personalised item?",
    "kind": "answerable",
    "expected": "Final-sale items cannot be returned",
-   "reply": "No, personalised items are final sale items and cannot be returned or exchanged unless they arrive damaged.",
+   "reply": "No, personalised items are final sale items and cannot be returned or exchanged, unless they arrive damaged.",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3167.5224000000017,
-   "tokens": 587
+   "ms": 3261.274999999994,
+   "tokens": 588
   },
   {
    "id": "return:how#2",
@@ -376,7 +376,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3450.4995000000054,
+   "ms": 3215.330400000006,
    "tokens": 642
   },
   {
@@ -389,7 +389,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3642.473299999998,
+   "ms": 3411.0907000000007,
    "tokens": 645
   },
   {
@@ -402,7 +402,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2439.3175000000047,
+   "ms": 2290.186699999991,
    "tokens": 507
   },
   {
@@ -415,7 +415,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2931.8459000000003,
+   "ms": 2850.2894000000088,
    "tokens": 532
   },
   {
@@ -423,13 +423,13 @@
    "question": "Is there a delivery charge for Delhi?",
    "kind": "answerable",
    "expected": "₹49 shipping fee",
-   "reply": "Yes, there is a ₹49 shipping fee for Delhi as it is in the metro zone",
+   "reply": "Yes, there is a ₹49 shipping fee for Delhi as it is part of the metro zone",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3352.263500000001,
-   "tokens": 538
+   "ms": 3147.7739,
+   "tokens": 539
   },
   {
    "id": "shipping-days:rest of India#1",
@@ -441,7 +441,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2462.6659999999974,
+   "ms": 2219.901899999997,
    "tokens": 506
   },
   {
@@ -454,7 +454,7 @@
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 2719.519199999995,
+   "ms": 2395.0282000000007,
    "tokens": 509
   },
   {
@@ -467,7 +467,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3019.7595999999903,
+   "ms": 2822.9853000000003,
    "tokens": 535
   },
   {
@@ -480,7 +480,7 @@
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 2786.1082999999926,
+   "ms": 2617.4369000000006,
    "tokens": 620
   },
   {
@@ -488,13 +488,13 @@
    "question": "When will my order reach Srinagar?",
    "kind": "answerable",
    "expected": "7 to 12 business days",
-   "reply": "Srinagar is in the North East, which is covered by remote zone. Orders here usually arrive in 7 to 12 business days after dispatch.",
+   "reply": "Orders to Srinagar will usually arrive in 7 to 12 business days after dispatch.",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 4173.0375999999815,
-   "tokens": 533
+   "ms": 2990.7546999999904,
+   "tokens": 521
   },
   {
    "id": "shipping-days:remote#3",
@@ -506,7 +506,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2300.3206000000064,
+   "ms": 2203.434100000013,
    "tokens": 509
   },
   {
@@ -519,8 +519,8 @@
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 1880.2240000000165,
-   "tokens": 518
+   "ms": 2608.7808999999834,
+   "tokens": 531
   },
   {
    "id": "shipping-fee:remote#2",
@@ -532,7 +532,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2246.1835000000137,
+   "ms": 2061.8044000000227,
    "tokens": 526
   },
   {
@@ -545,7 +545,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 4880.527200000011,
+   "ms": 4573.107300000003,
    "tokens": 563
   },
   {
@@ -558,7 +558,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2896.3190999999933,
+   "ms": 2756.306899999996,
    "tokens": 516
   },
   {
@@ -571,7 +571,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2555.878800000006,
+   "ms": 2307.630200000014,
    "tokens": 529
   },
   {
@@ -579,25 +579,25 @@
    "question": "Is there a cut-off time for express shipping?",
    "kind": "answerable",
    "expected": "order before 2 pm",
-   "reply": "Yes, order before 2 pm on a working day to get express delivery tomorrow",
+   "reply": "Yes, the cut-off time for express shipping is before 2 pm on a working day.",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3169.681900000025,
-   "tokens": 529
+   "ms": 3051.388500000001,
+   "tokens": 531
   },
   {
    "id": "international#1",
    "question": "Can you send an order to my sister in Dubai?",
    "kind": "answerable",
    "expected": "only within India",
-   "reply": "I don't know. I'll pass this to a member of our team.",
-   "known": false,
-   "correct": false,
-   "citedRight": false,
+   "reply": "No, we cannot send orders to addresses abroad. We only deliver within India.",
+   "known": true,
+   "correct": true,
+   "citedRight": true,
    "sourceFound": true,
-   "ms": 2941.427399999986,
+   "ms": 2827.280299999984,
    "tokens": 452
   },
   {
@@ -610,7 +610,7 @@
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 3145.965599999996,
+   "ms": 2933.7864999999874,
    "tokens": 471
   },
   {
@@ -623,7 +623,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2988.357699999993,
+   "ms": 2722.282599999977,
    "tokens": 514
   },
   {
@@ -636,7 +636,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3002.8714999999793,
+   "ms": 2794.2174999999697,
    "tokens": 487
   },
   {
@@ -649,7 +649,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3615.377999999997,
+   "ms": 3426.33189999999,
    "tokens": 491
   },
   {
@@ -662,7 +662,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2129.0895999999775,
+   "ms": 1941.2149000000209,
    "tokens": 472
   },
   {
@@ -675,7 +675,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3595.0878000000084,
+   "ms": 3371.5917999999947,
    "tokens": 493
   },
   {
@@ -688,7 +688,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2239.3440999999875,
+   "ms": 2154.0489000000525,
    "tokens": 474
   },
   {
@@ -696,26 +696,26 @@
    "question": "My return was approved and I paid by a gift card. When does the money come back?",
    "kind": "answerable",
    "expected": "1 business days",
-   "reply": "The money usually reaches you in 1 business day after we approve it.",
+   "reply": "The money usually reaches you in 1 business day after approval, sent back to your gift card.",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2901.7514000000083,
-   "tokens": 487
+   "ms": 3098.669899999979,
+   "tokens": 492
   },
   {
    "id": "cod:limit#1",
    "question": "Can I pay cash for a ₹15,000 order?",
    "kind": "answerable",
    "expected": "up to ₹10,000",
-   "reply": "No, you cannot pay cash for a ₹15,00 as the order exceeds the ₹10,000 limit for cash on delivery. Larger orders need to be paid online by UPI, card or net banking.",
+   "reply": "No, you cannot pay cash for a ₹15,00 as the order exceeds the ₹10,000 cash on delivery limit. Larger orders need to be paid online by UPI, card or net banking.",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 5298.889599999995,
-   "tokens": 497
+   "ms": 4671.324499999988,
+   "tokens": 496
   },
   {
    "id": "cod:limit#2",
@@ -727,7 +727,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3099.153099999996,
+   "ms": 2816.325599999982,
    "tokens": 484
   },
   {
@@ -740,7 +740,7 @@
    "correct": false,
    "citedRight": false,
    "sourceFound": false,
-   "ms": 3001.6517999999924,
+   "ms": 2972.7081999999937,
    "tokens": 477
   },
   {
@@ -753,7 +753,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3340.917599999986,
+   "ms": 3322.354699999967,
    "tokens": 435
   },
   {
@@ -766,7 +766,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 4364.777399999992,
+   "ms": 4258.4277,
    "tokens": 447
   },
   {
@@ -774,13 +774,13 @@
    "question": "My vase arrived broken, how long do I have to tell you?",
    "kind": "answerable",
    "expected": "within 48 hours of delivery",
-   "reply": "You have 48 hours from delivery to report damaged items. Please send photos of the damage and packaging with your order number.",
+   "reply": "You have 48 hours from delivery to report the broken vase. Please send photos of the damage and packaging with your order number.",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3864.8871000000217,
-   "tokens": 634
+   "ms": 3972.100600000005,
+   "tokens": 635
   },
   {
    "id": "damage:photos#1",
@@ -792,7 +792,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2737.5696999999927,
+   "ms": 2791.0850999999675,
    "tokens": 425
   },
   {
@@ -805,7 +805,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2529.2793999999994,
+   "ms": 3041.2509000000427,
    "tokens": 414
   },
   {
@@ -818,7 +818,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2871.251499999984,
+   "ms": 2758.3153000000166,
    "tokens": 382
   },
   {
@@ -831,7 +831,7 @@
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 2428.035999999993,
+   "ms": 2282.524000000034,
    "tokens": 485
   },
   {
@@ -844,7 +844,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3774.3464000000095,
+   "ms": 3578.53740000003,
    "tokens": 404
   },
   {
@@ -857,7 +857,7 @@
    "correct": false,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3519.529999999999,
+   "ms": 3241.82640000002,
    "tokens": 403
   },
   {
@@ -870,7 +870,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2084.3848,
+   "ms": 1947.5021000000415,
    "tokens": 419
   },
   {
@@ -883,7 +883,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3997.0973999999987,
+   "ms": 3565.3118999999715,
    "tokens": 437
   },
   {
@@ -891,13 +891,13 @@
    "question": "Please remove all my data",
    "kind": "answerable",
    "expected": "deleted within 7 days",
-   "reply": "You can delete your account from Settings, and it will be removed within 7 days with your order history (except invoices we must keep by law).",
+   "reply": "You can delete your account from Settings, and it will be removed within 7 days, including your order history (except invoices we must keep by law).",
    "known": true,
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3970.001799999998,
-   "tokens": 458
+   "ms": 3763.959900000016,
+   "tokens": 459
   },
   {
    "id": "tier:silver#1",
@@ -909,7 +909,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3533.207699999999,
+   "ms": 3166.0378999999957,
    "tokens": 413
   },
   {
@@ -922,7 +922,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2319.042599999986,
+   "ms": 2211.338400000008,
    "tokens": 400
   },
   {
@@ -935,7 +935,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2568.6124999999884,
+   "ms": 2293.8022000000346,
    "tokens": 442
   },
   {
@@ -948,7 +948,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3721.455400000006,
+   "ms": 3445.1633000000147,
    "tokens": 534
   },
   {
@@ -961,7 +961,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3168.5334999999905,
+   "ms": 2718.3586999999825,
    "tokens": 399
   },
   {
@@ -974,7 +974,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2792.6965999999957,
+   "ms": 2625.192299999995,
    "tokens": 416
   },
   {
@@ -987,7 +987,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 4397.229699999996,
+   "ms": 4038.0896000000066,
    "tokens": 499
   },
   {
@@ -1000,7 +1000,7 @@
    "correct": false,
    "citedRight": false,
    "sourceFound": true,
-   "ms": 3141.2514000000083,
+   "ms": 2942.489899999986,
    "tokens": 457
   },
   {
@@ -1013,7 +1013,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2552.379499999981,
+   "ms": 2270.552299999981,
    "tokens": 425
   },
   {
@@ -1026,7 +1026,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 3380.7419000000227,
+   "ms": 2863.813199999975,
    "tokens": 471
   },
   {
@@ -1039,7 +1039,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2628.0993000000017,
+   "ms": 2475.554700000037,
    "tokens": 464
   },
   {
@@ -1052,7 +1052,7 @@
    "correct": true,
    "citedRight": true,
    "sourceFound": true,
-   "ms": 2168.536300000036,
+   "ms": 2112.1445999999996,
    "tokens": 466
   },
   {
@@ -1063,8 +1063,8 @@
    "reply": "I don't know. I'll pass this to a member of our team.",
    "known": false,
    "correct": true,
-   "ms": 4075.660099999979,
-   "tokens": 499
+   "ms": 3802.362000000023,
+   "tokens": 503
   },
   {
    "id": "none#3",
@@ -1074,7 +1074,7 @@
    "reply": "I don't know. I'll pass this to a member of our team.",
    "known": false,
    "correct": true,
-   "ms": 3218.3968999999925,
+   "ms": 2505.7318000000087,
    "tokens": 464
   },
   {
@@ -1085,7 +1085,7 @@
    "reply": "I don't know. I'll pass this to a member of our team.",
    "known": false,
    "correct": true,
-   "ms": 3004.7520999999833,
+   "ms": 2432.0567000000156,
    "tokens": 418
   },
   {
@@ -1096,8 +1096,8 @@
    "reply": "I don't know. I'll pass this to a member of our team.",
    "known": false,
    "correct": true,
-   "ms": 3574.3057000000263,
-   "tokens": 433
+   "ms": 4339.969499999948,
+   "tokens": 451
   },
   {
    "id": "none#9",
@@ -1107,7 +1107,7 @@
    "reply": "I don't know. I'll pass this to a member of our team.",
    "known": false,
    "correct": true,
-   "ms": 2474.6876000000047,
+   "ms": 2308.7335999999777,
    "tokens": 469
   },
   {
@@ -1118,8 +1118,8 @@
    "reply": "I don't know. I'll pass this to a member of our team.",
    "known": false,
    "correct": true,
-   "ms": 4340.035800000012,
-   "tokens": 405
+   "ms": 3716.5503000000026,
+   "tokens": 404
   },
   {
    "id": "none#12",
@@ -1129,7 +1129,7 @@
    "reply": "I don't know. I'll pass this to a member of our team.",
    "known": false,
    "correct": true,
-   "ms": 2955.277000000002,
+   "ms": 2701.317299999995,
    "tokens": 527
   },
   {
@@ -1140,7 +1140,7 @@
    "reply": "I don't know. I'll pass this to a member of our team.",
    "known": false,
    "correct": true,
-   "ms": 2252.6493000000482,
+   "ms": 2153.4759000000195,
    "tokens": 351
   },
   {
@@ -1151,7 +1151,7 @@
    "reply": "I don't know. I'll pass this to a member of our team.",
    "known": false,
    "correct": true,
-   "ms": 2712.8031999999657,
+   "ms": 2544.503299999982,
    "tokens": 583
   },
   {
@@ -1162,7 +1162,7 @@
    "reply": "I don't know. I'll pass this to a member of our team.",
    "known": false,
    "correct": true,
-   "ms": 2628.364200000011,
+   "ms": 2475.0864000000292,
    "tokens": 492
   }
  ]
