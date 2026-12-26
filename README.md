@@ -60,6 +60,8 @@ The demo in `demo/` replays recorded conversations and saved results (`node --en
 
 ## Credits
 
+Built with Claude Code.
+
 PostgreSQL; [pgvector](https://github.com/pgvector/pgvector) (PostgreSQL licence); [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Apache 2.0) via [transformers.js](https://github.com/huggingface/transformers.js) (Apache 2.0); [Qwen3](https://huggingface.co/Qwen) (Apache 2.0) via [Ollama](https://ollama.com) (MIT); [node-postgres](https://github.com/brianc/node-postgres) (MIT).
 
 ## Licence
